@@ -213,6 +213,15 @@ export default function Chat() {
                     {f}
                   </button>
                 ))}
+                <button
+                  className="chip"
+                  onClick={() => {
+                    const firstAsk = messages.find((m) => m.role === 'user')?.text ?? ''
+                    navigate(`/buscar?q=${encodeURIComponent(firstAsk.slice(0, 200))}`)
+                  }}
+                >
+                  ▶ Estudos e pregações
+                </button>
               </div>
             )}
             <div ref={endRef} />

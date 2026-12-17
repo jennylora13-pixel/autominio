@@ -9,6 +9,8 @@ Funciona no navegador, guarda tudo **no aparelho** e pode ser instalado como app
 ## Funcionalidades
 
 - **Boas-vindas** em 3 perguntas: nome, mulher ou homem (para a concordância certa) e temas que a pessoa quer levar a Deus.
+- **Buscar na Bíblia**: funciona como um Google cuja única fonte é a Bíblia evangélica (66 livros). Você digita uma pergunta, tema, palavra ou trecho de versículo e recebe um resumo curto feito só com as passagens encontradas, seguido das passagens em ordem de relevância, cada uma com o motivo e os botões "Conversar" e "Enviar". Quando a Bíblia não trata do assunto diretamente, o resultado diz isso.
+- **Estudos e pregações no YouTube**: abaixo de cada busca aparecem vídeos sobre o tema, em duas abas (Estudos bíblicos e Pregações). No chat, o atalho "▶ Estudos e pregações" leva à busca do assunto da conversa.
 - **Conversar**: chat com IA (Claude) em streaming. As respostas trazem versículos destacados, uma aplicação para o dia e, quando pedido, uma oração em primeira pessoa. Abaixo de cada resposta: **Ouvir** (voz do celular), **Salvar** e **Enviar**, e sugestões como "Ore comigo sobre isso".
 - **Minhas conversas**: histórico salvo no aparelho, para continuar depois ou apagar.
 - **Hoje**: versículo do dia com declaração, "Conversar sobre ele", sequência de dias em oração e atalhos de conversa a partir dos temas escolhidos.
@@ -38,26 +40,37 @@ npm run dev          # em outro terminal; /api é redirecionado para o servidor
 
 Para produção, `npm start` gera o app e o servidor entrega o app e a API no mesmo endereço.
 
+Também no servidor, para listar vídeos dentro do app:
+
+```bash
+export YOUTUBE_API_KEY=...   # chave da YouTube Data API v3 (Google Cloud Console)
+```
+
+Sem essa chave, a seção de vídeos mostra um botão que abre a mesma busca no YouTube. Cada busca de vídeos gasta 100 das 10.000 unidades diárias gratuitas da API (cerca de 100 buscas por dia), por isso o servidor guarda os resultados por 6 horas.
+
+**A Bíblia como única fonte:** a regra fica em `FONTE`, em `server/server.mjs`, e vale para o chat e para a busca. Ela proíbe apócrifos, comentaristas, tradições, história extrabíblica e opiniões, e exige versículo citado para cada afirmação. Os versículos são citados pela IA de memória. Para garantir o texto exato, o próximo passo é incluir no servidor o texto completo de uma tradução licenciada e conferir cada referência nela.
+
 O servidor usa o modelo `claude-opus-5-5` com esforço baixo (respostas rápidas e mais baratas), cache do prompt do sistema e reserva automática de modelo se uma resposta for recusada. O comportamento da IA (tom, tamanho, como citar versículos, limites) está no `SYSTEM` de `server/server.mjs`.
 
 ### Premium e pagamento
 
 Preços, dias de teste e limite diário ficam em `src/lib/premium.ts` (valores provisórios). Para ativar a cobrança, copie `.env.example` para `.env` e cole os links de checkout.
 
-**Ainda falta para cobrar de verdade:** confirmar o pagamento (webhook do meio de pagamento + conta de usuário) e, no servidor, limitar o uso por pessoa. Hoje o limite de 5 conversas por dia é contado no aparelho.
+**Ainda falta para cobrar de verdade:** confirmar o pagamento (webhook do meio de pagamento + conta de usuário) e, no servidor, limitar o uso por pessoa. Hoje o limite de 5 conversas por dia (as buscas contam junto) é contado no aparelho.
 
 ## Estrutura
 
 ```
 src/
-  pages/           # Today, Chat, Conversations, Prayers, ThemePrayer, Settings, Onboarding
+  pages/           # Today, Search, Chat, Conversations, Prayers, ThemePrayer, Settings, Onboarding
   components/      # Rich (texto com versículos), MessageActions, Paywall, AudioPlayer, TabBar…
   lib/chat.ts      # envia a conversa ao servidor e lê o streaming
+  lib/api.ts       # busca bíblica (IA ou biblioteca offline) e vídeos do YouTube
   lib/library.ts   # versículo do dia, oração por tema e respostas offline
   lib/markup.ts    # formatação leve das respostas (> versículo, **negrito**, listas)
   data/themes.ts   # biblioteca de temas e versículos (a mesma do Ore a Palavra)
   store.tsx        # estado + localStorage
-server/server.mjs  # POST /api/conversa (Claude, streaming SSE) + arquivos do app
+server/server.mjs  # /api/conversa (chat em streaming), /api/buscar (busca bíblica), /api/videos (YouTube) + arquivos do app
 ```
 
 ## Antes de publicar

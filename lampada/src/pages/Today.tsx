@@ -4,7 +4,7 @@ import { verseOfTheDay } from '../lib/library'
 import { genderize } from '../lib/gender'
 import { share } from '../lib/share'
 import { formatDate, relativeDate, todayISO } from '../lib/format'
-import { IconCheck, IconChat, IconLamp, IconShare } from '../components/icons'
+import { IconCheck, IconChat, IconLamp, IconSearch, IconShare } from '../components/icons'
 import { THEME_BY_ID } from '../data/themes'
 
 function greeting(): string {
@@ -31,6 +31,19 @@ export default function Today() {
           {greeting()}, {name}
         </h1>
       </header>
+
+      <form
+        className="searchbar"
+        role="search"
+        onSubmit={(e) => {
+          e.preventDefault()
+          const q = new FormData(e.currentTarget).get('q')?.toString().trim()
+          if (q) navigate(`/buscar?q=${encodeURIComponent(q)}`)
+        }}
+      >
+        <IconSearch />
+        <input name="q" type="search" placeholder="Buscar na Bíblia: tema, pergunta, versículo" enterKeyHint="search" />
+      </form>
 
       <section className="verse-day">
         <div className="kicker">

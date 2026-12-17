@@ -1,8 +1,9 @@
 import { NavLink } from 'react-router-dom'
-import { IconChat, IconGear, IconPray, IconSun } from './icons'
+import { IconChat, IconGear, IconPray, IconSearch, IconSun } from './icons'
 
 const tabs = [
   { to: '/', label: 'Hoje', Icon: IconSun, end: true },
+  { to: '/buscar', label: 'Buscar', Icon: IconSearch, end: false },
   { to: '/conversa', label: 'Conversar', Icon: IconChat, end: false },
   { to: '/oracoes', label: 'Orações', Icon: IconPray, end: false },
   { to: '/ajustes', label: 'Ajustes', Icon: IconGear, end: false },

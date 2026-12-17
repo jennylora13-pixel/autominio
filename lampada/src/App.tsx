@@ -8,6 +8,7 @@ import Conversations from './pages/Conversations'
 import Prayers from './pages/Prayers'
 import ThemePrayer from './pages/ThemePrayer'
 import Settings from './pages/Settings'
+import Search from './pages/Search'
 import Onboarding from './pages/Onboarding'
 import { useStore } from './store'
 import { useTheme } from './lib/useTheme'
@@ -41,6 +42,7 @@ export default function App() {
       <Routes>
         <Route element={<MainLayout theme={theme} />}>
           <Route path="/" element={<Today />} />
+          <Route path="/buscar" element={<Search />} />
           <Route path="/conversa/:id?" element={<Chat />} />
           <Route path="/conversas" element={<Conversations />} />
           <Route path="/oracoes" element={<Prayers />} />
