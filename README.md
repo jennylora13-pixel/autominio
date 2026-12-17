@@ -51,3 +51,4 @@ src/
 ## Outros apps neste repositório
 
 - [`ore-a-palavra/`](ore-a-palavra/) — **Ore a Palavra**: encontra versículos para a sua situação e ajuda a orar e declarar a Bíblia (com IA opcional).
+- [`lampada/`](lampada/) — **Lâmpada**: converse com IA sobre a Bíblia e a sua vida, com versículos, orações e pedidos de oração.

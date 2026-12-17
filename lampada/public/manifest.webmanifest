@@ -1,0 +1,12 @@
+{
+  "name": "Lâmpada — Converse com a Bíblia",
+  "short_name": "Lâmpada",
+  "description": "Converse sobre a Bíblia, receba versículos para o que você está vivendo e ore com a Palavra.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fbf6ee",
+  "theme_color": "#b5651d",
+  "icons": [{ "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
