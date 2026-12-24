@@ -1,3 +1,16 @@
-/es/de/*  /es/index.html  200
-/en/de/*  /en/index.html  200
-/de/*  /index.html  200
+# Links da Jen: prévia com o nome dela. Outros nomes: prévia sem nome (amigo.html).
+/es/de/Jen  /es/index.html  200
+/es/de/jen  /es/index.html  200
+/es/de/Jennifer  /es/index.html  200
+/es/de/jennifer  /es/index.html  200
+/es/de/*  /es/amigo.html  200
+/en/de/Jen  /en/index.html  200
+/en/de/jen  /en/index.html  200
+/en/de/Jennifer  /en/index.html  200
+/en/de/jennifer  /en/index.html  200
+/en/de/*  /en/amigo.html  200
+/de/Jen  /index.html  200
+/de/jen  /index.html  200
+/de/Jennifer  /index.html  200
+/de/jennifer  /index.html  200
+/de/*  /amigo.html  200

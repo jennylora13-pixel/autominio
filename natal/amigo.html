@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Um presente de Natal pra você</title>
+<meta name="description" content="Toque no presente e veja o que tem dentro.">
+<!-- Prévia do WhatsApp: og:image precisa do endereço completo do site publicado. -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Um presente de Natal pra você">
+<meta property="og:description" content="Toque no presente e veja o que tem dentro.">
+<meta property="og:image" content="https://recado-da-jen.netlify.app/previa.jpg?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="theme-color" content="#8f1326">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Figtree:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light;--red:#8f1326;--cream:#fff3e0;--green:#0c4a33;--gold:#ffd34d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100svh;display:flex;flex-direction:column;background:var(--red);color:var(--cream);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit}
+h1,h2,label,.bencao{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.1;margin:0;text-wrap:balance;overflow-wrap:anywhere}
+h1{font-size:clamp(36px,10vw,52px);outline:0}
+header{padding:32px 20px 12px;max-width:640px;margin:auto;text-align:center}
+.bencao{font-size:clamp(21px,5.8vw,26px);line-height:1.25;margin:14px 0 8px}
+header p{margin:0;overflow-wrap:anywhere}
+#presente{display:block;width:100%;padding:0;border:0;background:none;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#presente:focus-visible{outline:3px solid var(--gold);outline-offset:-6px}
+#dica{display:none;font-weight:600;font-size:19px;padding:8px 0}
+svg{--h:clamp(290px,82vw,460px);display:block;height:var(--h);width:calc(var(--h)*600/460);margin-left:50%;transform:translateX(-50%);overflow:visible}
+.tampa{transform:translate(165px,132px) rotate(16deg);transform-origin:300px 290px;transition:transform .8s cubic-bezier(.3,1.3,.6,1)}
+.estrela{transform:translate(474px,132px) scale(1.25);transition:transform 1.1s ease-in-out .3s}
+.luz{transition:opacity .4s}
+.js:not(.aberto) .tampa{transform:none}
+.js:not(.aberto) .estrela{transform:translate(300px,325px) scale(.6);opacity:0}
+.js:not(.aberto) .luz{opacity:0}
+.olhos{transform-origin:300px 143px;animation:pisca 4.5s infinite}
+@keyframes pisca{0%,94%,100%{transform:none}97%{transform:scaleY(.1)}}
+.js:not(.aberto) :is(main,.depois),.aberto .antes{display:none}
+.js:not(.aberto) #dica{display:block}
+.js:not(.aberto) body{background:linear-gradient(var(--red) 90%,var(--cream) 90%)}
+.js:not(.aberto) .presente,.js:not(.aberto) .tampa{animation:pula 2.4s ease-in-out infinite}
+@keyframes pula{0%,70%,100%{translate:0 0}80%{translate:0 -9px}90%{translate:0 0}95%{translate:0 -4px}}
+.aberto .depois{animation:surge .9s .3s both}.aberto main{animation:surge .9s 1.6s both}
+@keyframes surge{from{opacity:0}}
+main{position:relative;margin-top:-2px;background:var(--cream);color:#33120f;padding:24px 20px 40px}
+main>*{max-width:560px;margin-inline:auto}
+h2{font-size:27px;margin-bottom:12px}
+main p{margin-block:0 16px}
+#zap{display:block;padding:16px;border-radius:14px;background:#0b7a40;color:#fff;font-weight:600;font-size:18px;text-align:center;text-decoration:none}
+form{margin-top:36px;padding:20px;border-radius:18px;background:var(--red);color:var(--cream)}
+label{display:block;font-size:21px;margin-bottom:12px}
+input,form button{width:100%;height:52px;border-radius:12px;border:0;padding:0 16px}
+input{background:#fff;color:#33120f}
+form button{margin-top:10px;background:var(--gold);color:#33120f;font-weight:600;cursor:pointer}
+main :focus-visible{outline:3px solid var(--green);outline-offset:3px}
+form :focus-visible{outline-color:var(--gold)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<header>
+  <h1 class="antes" id="quem">Tem um presente aqui pra você</h1>
+  <div class="depois">
+    <h1 id="titulo" tabindex="-1">Feliz Natal!</h1>
+    <p class="bencao">Não tinha lugar na hospedaria, e mesmo assim Ele veio. Que Jesus encontre lugar na tua casa hoje.</p>
+    <p id="assina">com carinho, Jen</p>
+  </div>
+</header>
+<button id="presente" type="button"><span id="dica">Toque no presente</span>
+<svg viewBox="0 0 600 460" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs><linearGradient id="v" x2="1"><stop stop-color="#1f7a4d"/><stop offset="1" stop-color="#0c4a33"/></linearGradient>
+  <linearGradient id="p" x2="1"><stop stop-color="#fff3e0"/><stop offset="1" stop-color="#ecc9a4"/></linearGradient></defs>
+  <g fill="#fff3e0" opacity=".55"><circle cx="183" cy="155" r="2"/><circle cx="511" cy="245" r="2"/><circle cx="-116" cy="34" r="2"/><circle cx="522" cy="281" r="2.5"/><circle cx="-180" cy="113" r="3.5"/><circle cx="799" cy="184" r="2.5"/><circle cx="53" cy="54" r="2.5"/><circle cx="139" cy="13" r="3.5"/><circle cx="233" cy="139" r="2"/><circle cx="37" cy="158" r="2.5"/><circle cx="462" cy="44" r="3.5"/><circle cx="391" cy="198" r="3.5"/><circle cx="209" cy="91" r="2"/><circle cx="669" cy="143" r="2"/><circle cx="821" cy="153" r="2"/><circle cx="297" cy="293" r="3.5"/><circle cx="338" cy="260" r="2"/><circle cx="547" cy="216" r="3.5"/><circle cx="290" cy="220" r="2.5"/><circle cx="30" cy="119" r="2.5"/><circle cx="231" cy="22" r="2"/><circle cx="-206" cy="236" r="3.5"/><circle cx="274" cy="265" r="3.5"/><circle cx="665" cy="175" r="2"/><circle cx="100" cy="34" r="2.5"/><circle cx="115" cy="325" r="3.5"/><circle cx="603" cy="141" r="2"/><circle cx="428" cy="223" r="3.5"/><circle cx="356" cy="324" r="3.5"/><circle cx="106" cy="165" r="2"/><circle cx="-174" cy="117" r="2.5"/><circle cx="892" cy="315" r="2"/><circle cx="-50" cy="169" r="2"/><circle cx="295" cy="235" r="2"/><circle cx="-213" cy="182" r="3.5"/><circle cx="-131" cy="146" r="3.5"/><circle cx="369" cy="9" r="2.5"/><circle cx="291" cy="164" r="2"/><circle cx="540" cy="317" r="3.5"/><circle cx="-141" cy="150" r="3.5"/><circle cx="92" cy="227" r="2.5"/><circle cx="-21" cy="128" r="2.5"/><circle cx="25" cy="169" r="3.5"/><circle cx="-281" cy="186" r="2"/><circle cx="631" cy="86" r="2.5"/><circle cx="442" cy="148" r="3.5"/><circle cx="-102" cy="224" r="2"/><circle cx="568" cy="106" r="2"/><circle cx="-179" cy="31" r="2"/><circle cx="45" cy="304" r="3.5"/><circle cx="6" cy="310" r="2"/><circle cx="818" cy="251" r="3.5"/><circle cx="210" cy="164" r="2"/><circle cx="-50" cy="270" r="2.5"/><circle cx="538" cy="102" r="2.5"/><circle cx="113" cy="123" r="2.5"/><circle cx="540" cy="251" r="2"/><circle cx="148" cy="215" r="2.5"/><circle cx="209" cy="219" r="2"/><circle cx="721" cy="96" r="2"/><circle cx="-225" cy="130" r="2.5"/><circle cx="196" cy="269" r="2"/><circle cx="174" cy="213" r="2.5"/><circle cx="-10" cy="166" r="2"/><circle cx="344" cy="289" r="2"/><circle cx="866" cy="206" r="3.5"/><circle cx="-218" cy="253" r="2.5"/><circle cx="-110" cy="220" r="2"/><circle cx="872" cy="84" r="2.5"/><circle cx="306" cy="241" r="3.5"/></g>
+  <path d="M-2600 400H-600Q300 350 1200 400H3200V460H-2600z" fill="#fff3e0"/>
+  <ellipse cx="300" cy="439" rx="120" ry="11" fill="#e3c3ae"/>
+  <g class="boneca">
+    <path d="M300 46C226 46 206 104 208 168C210 226 188 262 196 326C200 352 226 362 246 350L354 330C392 330 402 300 396 262C390 226 392 200 392 160C392 96 372 46 300 46z" fill="#2e1a16"/>
+    <path d="M274 380h20v46h-20zM306 380h20v46h-20z" fill="#d99a6c"/>
+    <path d="M272 415h23v24h-33q-2-11 10-13zM305 415h23v11q12 2 10 13h-33z" fill="#5a2a1c"/>
+    <path d="M286 190h28v44h-28z" fill="#c98757"/>
+    <path d="M262 226Q300 240 338 226L352 300 378 388Q300 406 222 388L248 300z" fill="url(#v)"/>
+    <path d="M223 384Q300 402 377 384L378 390Q300 408 222 390z" fill="#ffd34d"/>
+    <path d="M277 222Q300 262 323 222L314 214H286z" fill="#dfa274"/>
+    <path d="M281 222Q300 256 319 222" fill="none" stroke="#ffd34d" stroke-width="2"/><circle cx="300" cy="243" r="5" fill="#0c8a5a" stroke="#ffd34d" stroke-width="1.5"/>
+    <ellipse cx="300" cy="140" rx="64" ry="67" fill="#e3a878"/>
+    <path d="M233 120C236 84 262 70 292 72C340 74 364 92 367 128C352 116 336 104 318 90C296 108 258 118 246 142C242 176 246 210 238 246C232 278 246 304 236 336C220 356 198 344 196 322C190 270 212 240 210 190C208 150 214 130 233 120z" fill="#3d231c"/>
+    <path d="M224 160C222 212 206 256 212 326M234 178C234 224 220 266 226 332" fill="none" stroke="#5c382b" stroke-width="3" stroke-linecap="round"/>
+    <path d="M366 118C376 150 368 196 376 240C382 268 392 280 388 306C404 280 398 250 394 224C390 190 398 130 366 118z" fill="#3d231c"/>
+    <g fill="none" stroke="#2e1a16" stroke-width="4.5" stroke-linecap="round"><path d="M260 124q12-9 25-3M317 121q13-6 25 3"/></g>
+    <g class="olhos"><ellipse cx="273" cy="143" rx="11.5" ry="10.5" fill="#fff"/><ellipse cx="329" cy="143" rx="11.5" ry="10.5" fill="#fff"/>
+      <circle cx="274" cy="143" r="8" fill="#6b4023"/><circle cx="328" cy="143" r="8" fill="#6b4023"/><circle cx="274" cy="143" r="4.2" fill="#1d0f0b"/><circle cx="328" cy="143" r="4.2" fill="#1d0f0b"/><circle cx="277" cy="140" r="2.5" fill="#fff"/><circle cx="331" cy="140" r="2.5" fill="#fff"/>
+      <path d="M257 141Q272 125 287 139M315 139Q330 125 345 141M257 141l-5-4M345 141l5-4" fill="none" stroke="#1d0f0b" stroke-width="3.5" stroke-linecap="round"/></g>
+    <path d="M294 162q7 6 14 0" fill="none" stroke="#b87446" stroke-width="3" stroke-linecap="round"/>
+    <g fill="#e8705c" opacity=".35"><circle cx="258" cy="167" r="11"/><circle cx="344" cy="167" r="11"/></g>
+    <path d="M273 172Q301 180 329 172Q323 199 301 199T273 172z" fill="#c4473f"/><path d="M279 175.500Q301 181 323 175.500Q318 188 301 188T279 175.500z" fill="#fff"/>
+    <path d="M366 168l4 9-4 9-4-9z" fill="#ffd34d"/>
+    <path d="M230 98C234 42 286 12 330 22C372 30 402 62 410 104C390 84 378 78 366 82L364 96Q300 62 236 100z" fill="#d4203a"/>
+    <path d="M330 22C360 40 368 60 366 82" fill="none" stroke="#a31025" stroke-width="3"/>
+    <path d="M233 104Q300 64 368 100" fill="none" stroke="#fff3e0" stroke-width="22" stroke-linecap="round"/><circle cx="411" cy="110" r="14" fill="#fff3e0"/>
+  </g>
+  <g class="estrela"><path d="M0-26 7-8 26-7 11 5 16 23 0 13-16 23-11 5-26-7-7-8z" fill="#ffd34d"/></g>
+  <g class="presente">
+    <path d="M250 288h100v12H250z" fill="#8a5a3c"/>
+    <path d="M244 296h112v66H244z" fill="url(#p)"/><path d="M290 296h20v66h-20z" fill="#c9182f"/>
+    <path d="M264 230C236 238 216 290 226 326Q232 346 254 346L256 326Q250 320 252 306Q256 276 270 262zM336 230C364 238 384 290 374 326Q368 346 346 346L344 326Q350 320 348 306Q344 276 330 262z" fill="#17643f"/>
+    <path d="M249 322h9v28h-9zM342 322h9v28h-9z" fill="#0c4a33"/>
+    <path d="M257 325q17-3 22 6q3 10-6 14q-8 4-16 2zM343 325q-17-3-22 6q-3 10 6 14q8 4 16 2z" fill="#e3a878"/><path d="M264 333h11M264 339h10M336 333h-11M336 339h-10" stroke="#b87446" stroke-width="1.8" stroke-linecap="round"/>
+  </g>
+  <g class="tampa"><path d="M236 278h128v22H236z" fill="#ffd34d"/><path d="M236 296h128v4H236z" fill="#e0a92e"/><path d="M290 278h20v22h-20z" fill="#a31025"/>
+    <path d="M300 278C268 280 250 260 263 251S297 263 300 278C303 263 324 242 337 251S332 280 300 278z" fill="#c9182f"/><circle cx="300" cy="275" r="7" fill="#a31025"/></g>
+  <g fill="#ffd34d"><path class="luz" style="transition-delay:0.50s" d="M150 238L153 247 162 250 153 253 150 262 147 253 138 250 147 247z"/><path class="luz" style="transition-delay:0.58s" d="M178 150L180.5 157.5 188 160 180.5 162.5 178 170 175.5 162.5 168 160 175.5 157.5z"/><path class="luz" style="transition-delay:0.66s" d="M430 203L433 212 442 215 433 218 430 227 427 218 418 215 427 212z"/><path class="luz" style="transition-delay:0.74s" d="M500 180L502.5 187.5 510 190 502.5 192.5 500 200 497.5 192.5 490 190 497.5 187.5z"/><path class="luz" style="transition-delay:0.82s" d="M130 182L132 188 138 190 132 192 130 198 128 192 122 190 128 188z"/><path class="luz" style="transition-delay:0.90s" d="M166 300L168.5 307.5 176 310 168.5 312.5 166 320 163.5 312.5 156 310 163.5 307.5z"/><path class="luz" style="transition-delay:0.98s" d="M424 50L426.5 57.5 434 60 426.5 62.5 424 70 421.5 62.5 414 60 421.5 57.5z"/><path class="luz" style="transition-delay:1.06s" d="M528 86L530.5 93.5 538 96 530.5 98.5 528 106 525.5 98.5 518 96 525.5 93.5z"/><path class="luz" style="transition-delay:1.14s" d="M450 290L452.5 297.5 460 300 452.5 302.5 450 310 447.5 302.5 440 300 447.5 297.5z"/><path class="luz" style="transition-delay:1.22s" d="M190 60L192.5 67.5 200 70 192.5 72.5 190 80 187.5 72.5 180 70 187.5 67.5z"/></g>
+</svg>
+</button>
+<main>
+  <h2>Precisa conversar antes do ano acabar?</h2>
+  <p>Eu sou a Jen, terapeuta ocupacional cristã. Se essa época do ano é difícil pra você, ou se você só precisa conversar com alguém, me chama. Pode ser agora, antes da virada, ou no comecinho de 2027.</p>
+  <a id="zap" href="https://wa.me/message/RPYK7IHF4S4HC1">Conversar com a Jen no WhatsApp</a>
+  <form id="envio">
+    <label for="nome">Mande esse presente com o seu nome</label>
+    <input id="nome" maxlength="24" placeholder="Seu nome" autocomplete="given-name" enterkeyhint="send" required>
+    <button>Enviar no WhatsApp</button>
+  </form>
+</main>
+<script>
+{
+  const $ = i => document.getElementById(i);
+  // Quem mandou vem no link: /de/Maria (ou ?de=Maria). Só letras, até 24 caracteres.
+  const limpa = t => t.replace(/[-_+]/g, ' ').replace(/[^\p{L}\p{M} ]/gu, '').replace(/ +/g, ' ').trim().slice(0, 24)
+    .replace(/(^| )\p{L}/gu, c => c.toUpperCase());
+  let n = new URLSearchParams(location.search).get('de') || '';
+  const m = location.pathname.match(/\/de\/([^/]+)/);
+  if (m) try { n = decodeURIComponent(m[1]) } catch {}
+  n = limpa(n);
+  if (n) {
+    $('quem').textContent = n + ' te mandou um presente';
+    $('assina').textContent = 'com carinho, ' + n;
+  }
+  $('presente').onclick = () => {
+    if (document.documentElement.classList.contains('aberto')) return;
+    document.documentElement.classList.add('aberto');
+    $('titulo').focus({ preventScroll: true });
+    scrollTo(0, 0);
+  };
+  $('envio').onsubmit = e => {
+    e.preventDefault();
+    const eu = limpa($('nome').value);
+    if (!eu) { $('nome').value = ''; return $('nome').reportValidity(); }
+    const link = location.origin + '/de/' + encodeURIComponent(eu.replace(/ /g, '-'));
+    location.href = 'https://wa.me/?text=' + encodeURIComponent('Tem um presente de Natal aqui pra você: ' + link);
+  };
+}
+</script>
+</body>
+</html>
