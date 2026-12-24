@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>O que você tem em casa?</title>
-<meta name="description" content="Um recado da Jen pra mulher que cansou de só sobreviver.">
+<title>Tem um recado aqui pra você</title>
+<meta name="description" content="Toque na botija e veja o que acontece.">
 <!-- Prévia do WhatsApp. og:image precisa do endereço completo depois de publicar. -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="O que você tem em casa?">
-<meta property="og:description" content="Um recado da Jen pra mulher que cansou de só sobreviver.">
+<meta property="og:title" content="Tem um recado aqui pra você">
+<meta property="og:description" content="Toque na botija e veja o que acontece.">
 <meta property="og:image" content="/previa.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -19,6 +19,7 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--wall);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
 header{padding:32px 20px 0;max-width:640px;margin:auto;text-align:center}
+#titulo{outline:0}
 h1{font:600 clamp(36px,10vw,52px)/1.05 Fraunces,Georgia,serif;margin:0;text-wrap:balance;overflow-wrap:anywhere}
 header p{margin:14px auto 0;max-width:34em}
 svg{display:block;width:100%;height:clamp(230px,58vw,340px)}
@@ -30,17 +31,48 @@ nav a{display:block;padding:16px 20px;border-radius:14px;background:var(--cream)
 nav a:first-child{background:var(--oil)}
 nav b{display:block;font:600 21px/1.2 Fraunces,Georgia,serif}
 nav span{font-size:15px}
-.zap{display:block;margin-top:28px;padding:14px;text-align:center;color:var(--cream);border:2px solid;border-radius:14px;font-weight:600;text-decoration:none}
 a:focus-visible{outline:3px solid var(--wall);outline-offset:3px}
 footer{margin-top:28px;font-size:14px;text-align:center}
+button,input{font:inherit}
+#botija{display:block;width:100%;padding:0;border:0;background:none;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#botija:focus-visible{outline:3px solid var(--ink);outline-offset:-6px}
+#dica{display:none;font-weight:600;font-size:19px;padding:14px 0 4px}
+.jarro{transform-origin:230px 84px;transform:rotate(68deg);transition:transform 1s ease-in-out}
+.fio{stroke-dasharray:130;transition:stroke-dashoffset .6s ease-in 1s}
+.cheio{transition:opacity .6s 1.6s}.cheio.b{transition-delay:2.2s}.cheio.c{transition-delay:2.8s}
+.js:not(.aberto) .jarro{transform:translate(-17px,109px) scale(.8)}
+.js:not(.aberto) .fio{stroke-dashoffset:131;opacity:0}
+.js:not(.aberto) .cheio{opacity:0}
+.js:not(.aberto) :is(main,.depois),.js.aberto .antes{display:none}
+.js:not(.aberto) #dica{display:block}
+.js:not(.aberto) body{min-height:100svh;display:flex;flex-direction:column}
+.js:not(.aberto) header{margin-block:auto}
+.js:not(.aberto) svg{height:clamp(260px,72vw,400px)}
+.aberto :is(main,.depois){animation:surge .9s both}
+.aberto main{animation-delay:1.6s}
+@keyframes surge{from{opacity:0}}
+.bencao{font:600 clamp(25px,7vw,32px)/1.2 Fraunces,Georgia,serif;text-align:center;text-wrap:balance}
+#assina{text-align:center;overflow-wrap:anywhere}
+form{margin-block:28px 36px;padding:20px;border-radius:18px;background:#64253a}
+label{display:block;font:600 21px/1.2 Fraunces,Georgia,serif;margin-bottom:12px}
+input,form button{width:100%;height:52px;border-radius:12px;border:0;padding:0 16px}
+input{background:var(--cream);color:var(--ink)}
+form button{margin-top:10px;background:#0b7a40;color:#fff;font-weight:600;cursor:pointer}
+input:focus-visible,form button:focus-visible{outline:3px solid var(--oil);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 <header>
-  <h1 id="titulo">O que você tem em casa?</h1>
-  <p>Foi a pergunta que Eliseu fez pra uma viúva cheia de dívida. Ela respondeu que só tinha um pouco de azeite.</p>
+  <h1 class="antes" id="quem">Tem um recado aqui pra você</h1>
+  <div class="depois">
+    <h1 id="titulo" tabindex="-1">O que você tem em casa?</h1>
+    <p>Foi a pergunta que Eliseu fez pra uma viúva cheia de dívida. Ela respondeu que só tinha um pouco de azeite.</p>
+  </div>
 </header>
-<svg viewBox="0 0 600 300" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Uma botija de barro derramando azeite num vaso, com outros vasos vazios em cima da mesa">
+<button id="botija" type="button"><span id="dica">Toque na botija</span>
+<svg viewBox="0 0 600 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
   <defs>
     <linearGradient id="g" x2="1"><stop stop-color="#a83f35"/><stop offset="1" stop-color="#7c2430"/></linearGradient>
     <linearGradient id="c" x2="1"><stop stop-color="#fff3e4"/><stop offset="1" stop-color="#eccdb0"/></linearGradient>
@@ -48,14 +80,21 @@ footer{margin-top:28px;font-size:14px;text-align:center}
   <circle cx="300" cy="150" r="135" fill="#f8bd9f"/>
   <path d="M-600 250H1200V300H-600z" fill="#3b1220"/><path d="M-600 250H1200v7H-600z" fill="#64253a"/>
   <g fill="#d9816a"><ellipse cx="118" cy="251" rx="62" ry="6"/><ellipse cx="345" cy="251" rx="80" ry="6"/><ellipse cx="497" cy="251" rx="52" ry="6"/></g>
-  <path d="M82 172h48c-3 14 22 24 22 46 0 20-12 34-26 34H86c-14 0-26-14-26-34 0-22 25-32 22-46z" fill="url(#c)"/><ellipse cx="106" cy="172" rx="25" ry="6" fill="#b98468"/>
-  <path d="M462 192h42c-2 10 16 18 16 34 0 16-9 26-20 26h-34c-11 0-20-10-20-26 0-16 18-24 16-34z" fill="url(#g)"/><ellipse cx="483" cy="192" rx="22" ry="5" fill="#4d1522"/>
-  <path d="M289 170h82c-4 12 14 22 14 42 0 24-16 40-32 40h-46c-16 0-32-16-32-40 0-20 18-30 14-42z" fill="url(#c)"/><ellipse cx="330" cy="170" rx="42" ry="9" fill="#b98468"/><ellipse cx="330" cy="172" rx="34" ry="6" fill="#f6c62f"/>
-  <path d="M296 78C322 82 331 108 331 172" fill="none" stroke="#f6c62f" stroke-width="9" stroke-linecap="round"/>
-  <g transform="rotate(68 230 84)"><path d="M208 6h44l-6 26c0 14 44 24 44 66 0 36-26 58-46 58h-28c-20 0-46-22-46-58 0-42 44-52 44-66z" fill="url(#g)"/><path d="M212 34c-44-14-60 22-34 42" fill="none" stroke="#7c2430" stroke-width="11" stroke-linecap="round"/><ellipse cx="230" cy="7" rx="24" ry="6" fill="#f6c62f"/><path d="M174 98h112" stroke="#fff3e4" stroke-width="5" opacity=".75"/></g>
-</svg>
+  <path d="M82 172h48c-3 14 22 24 22 46 0 20-12 34-26 34H86c-14 0-26-14-26-34 0-22 25-32 22-46z" fill="url(#c)"/><ellipse cx="106" cy="172" rx="25" ry="6" fill="#b98468"/><ellipse class="cheio b" cx="106" cy="173" rx="20" ry="4" fill="#f6c62f"/>
+  <path d="M462 192h42c-2 10 16 18 16 34 0 16-9 26-20 26h-34c-11 0-20-10-20-26 0-16 18-24 16-34z" fill="url(#g)"/><ellipse cx="483" cy="192" rx="22" ry="5" fill="#4d1522"/><ellipse class="cheio c" cx="483" cy="193" rx="17" ry="3.4" fill="#f6c62f"/>
+  <path d="M289 170h82c-4 12 14 22 14 42 0 24-16 40-32 40h-46c-16 0-32-16-32-40 0-20 18-30 14-42z" fill="url(#c)"/><ellipse cx="330" cy="170" rx="42" ry="9" fill="#b98468"/><ellipse class="cheio" cx="330" cy="172" rx="34" ry="6" fill="#f6c62f"/>
+  <path class="fio" d="M296 78C322 82 331 108 331 172" fill="none" stroke="#f6c62f" stroke-width="9" stroke-linecap="round"/>
+  <g class="jarro"><path d="M208 6h44l-6 26c0 14 44 24 44 66 0 36-26 58-46 58h-28c-20 0-46-22-46-58 0-42 44-52 44-66z" fill="url(#g)"/><path d="M212 34c-44-14-60 22-34 42" fill="none" stroke="#7c2430" stroke-width="11" stroke-linecap="round"/><ellipse cx="230" cy="7" rx="24" ry="6" fill="#f6c62f"/><path d="M174 98h112" stroke="#fff3e4" stroke-width="5" opacity=".75"/></g>
+</svg></button>
 <main>
   <p>O pouco de azeite encheu vaso por vaso e pagou a conta. Já estava na despensa dela.</p>
+  <p class="bencao">Que não falte azeite na tua casa, nem vaso pra encher.</p>
+  <p id="assina">com carinho, Jen</p>
+  <form id="envio">
+    <label for="nome">Mande pra uma amiga com o seu nome</label>
+    <input id="nome" maxlength="24" placeholder="Seu nome" autocomplete="given-name" enterkeyhint="send" required>
+    <button>Enviar no WhatsApp</button>
+  </form>
   <p>Eu sou a Jen, terapeuta ocupacional cristã. Olho pro que ocupa as tuas mãos todo dia, a comida, o cuidado, o trabalho que você faz sem nem pensar. É ali que eu procuro o dom que Deus já te deu.</p>
   <p>Por onde você quer começar?</p>
   <!-- Para trocar um destino, mude só o href. -->
@@ -64,22 +103,34 @@ footer{margin-top:28px;font-size:14px;text-align:center}
     <a href="https://www.amazon.com/dp/B0H84YZ91D"><b>Sobreviver Não Basta</b><span>Meu livro sobre a vida de imigrante, na Amazon</span></a>
     <a href="https://www.instagram.com/jenniffer_demiranda/"><b>Conversa comigo no Instagram</b><span>@jenniffer_demiranda</span></a>
   </nav>
-  <a class="zap" id="zap" href="https://wa.me/">Mandar pra uma amiga no WhatsApp</a>
   <footer>2 Reis 4:1-7</footer>
 </main>
 <script>
 {
-  // Nome no link: /para/Maria ou ?para=Maria. Só letras, até 24 caracteres.
-  let n = new URLSearchParams(location.search).get('para') || '';
-  const m = location.pathname.match(/\/para\/([^/]+)/);
+  // Quem mandou vem no link: /de/Maria (ou ?de=Maria). Só letras, até 24 caracteres.
+  const $ = i => document.getElementById(i);
+  const limpa = t => t.replace(/[-_+]/g, ' ').replace(/[^\p{L}\p{M} ]/gu, '').replace(/ +/g, ' ').trim().slice(0, 24)
+    .replace(/(^| )\p{L}/gu, c => c.toUpperCase());
+  let n = new URLSearchParams(location.search).get('de') || '';
+  const m = location.pathname.match(/\/de\/([^/]+)/);
   if (m) try { n = decodeURIComponent(m[1]) } catch {}
-  n = n.replace(/[-_+]/g, ' ').replace(/[^\p{L}\p{M} ]/gu, '').trim().slice(0, 24);
+  n = limpa(n);
   if (n) {
-    n = n.replace(/(^| )\p{L}/gu, c => c.toUpperCase());
-    titulo.textContent = document.title = n + ', o que você tem em casa?';
+    $('quem').textContent = n + ' te mandou um recado';
+    $('assina').textContent = 'com carinho, ' + n;
   }
-  const base = location.origin + location.pathname.replace(/\/para\/.*/, '/');
-  zap.href = 'https://wa.me/?text=' + encodeURIComponent('Lembrei de você quando li isso: ' + base);
+  $('botija').onclick = () => {
+    if (document.documentElement.classList.contains('aberto')) return;
+    document.documentElement.classList.add('aberto');
+    $('titulo').focus({ preventScroll: true });
+  };
+  $('envio').onsubmit = e => {
+    e.preventDefault();
+    const eu = limpa($('nome').value);
+    if (!eu) { $('nome').value = ''; return $('nome').reportValidity(); }
+    const link = location.origin + '/de/' + encodeURIComponent(eu.replace(/ /g, '-'));
+    location.href = 'https://wa.me/?text=' + encodeURIComponent('Tem um recado aqui pra você: ' + link);
+  };
 }
 </script>
 </body>
