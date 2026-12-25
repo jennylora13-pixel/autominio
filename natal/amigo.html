@@ -57,6 +57,16 @@ input{background:#fff;color:#33120f}
 form button{margin-top:10px;background:var(--gold);color:#33120f;font-weight:600;cursor:pointer}
 main :focus-visible{outline:3px solid var(--green);outline-offset:3px}
 form :focus-visible{outline-color:var(--gold)}
+/* Presente aberto: oração, convite e botão cabem na primeira tela, acima do selo da Netlify */
+.aberto header{padding:16px 20px 4px}
+.aberto h1{font-size:34px}
+.aberto .bencao{font-size:19px;line-height:1.28;margin:8px 0 4px}
+.aberto svg{--h:clamp(150px,100svh - 478px,min(82vw,460px))}
+.aberto main{padding-top:12px}
+.aberto h2{font-size:24px;margin-bottom:6px}
+.aberto main p{font-size:16px;line-height:1.45;margin-bottom:12px}
+.aberto #zap{padding:13px}
+.aberto form{margin-top:76px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
@@ -66,7 +76,7 @@ form :focus-visible{outline-color:var(--gold)}
   <h1 class="antes" id="quem">Tem um presente aqui pra você</h1>
   <div class="depois">
     <h1 id="titulo" tabindex="-1">Feliz Natal!</h1>
-    <p class="bencao">Pai, eu te peço por quem está lendo agora. Dá paz pra essa casa e esperança pra esse coração. Cuida de cada detalhe. Em nome de Jesus, amém.</p>
+    <p class="bencao">Pai das luzes, a profecia de Isaías se cumpriu: um menino nos nasceu, o Príncipe da Paz. Que a luz de Jesus brilhe hoje nessa casa, e onde havia escuridão nasça esperança. Amém.</p>
     <p id="assina">com carinho, Jen</p>
   </div>
 </header>
@@ -117,7 +127,7 @@ form :focus-visible{outline-color:var(--gold)}
 </button>
 <main>
   <h2>Posso orar por você?</h2>
-  <p>Eu sou a Jen, terapeuta ocupacional cristã. Se esta época está pesada ou você busca mais esperança no dia a dia, me manda seu pedido de oração. O Pai das luzes não muda e caminha com você.</p>
+  <p>Eu sou a Jen, terapeuta ocupacional cristã. Se esta época está pesada, me manda seu pedido de oração.</p>
   <a id="zap" href="https://wa.me/message/RPYK7IHF4S4HC1">Conversar com a Jen no WhatsApp</a>
   <form id="envio">
     <label for="nome">Mande esse presente com o seu nome</label>

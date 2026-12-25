@@ -57,6 +57,16 @@ input{background:#fff;color:#33120f}
 form button{margin-top:10px;background:var(--gold);color:#33120f;font-weight:600;cursor:pointer}
 main :focus-visible{outline:3px solid var(--green);outline-offset:3px}
 form :focus-visible{outline-color:var(--gold)}
+/* Presente aberto: oração, convite e botão cabem na primeira tela, acima do selo da Netlify */
+.aberto header{padding:16px 20px 4px}
+.aberto h1{font-size:34px}
+.aberto .bencao{font-size:19px;line-height:1.28;margin:8px 0 4px}
+.aberto svg{--h:clamp(150px,100svh - 478px,min(82vw,460px))}
+.aberto main{padding-top:12px}
+.aberto h2{font-size:24px;margin-bottom:6px}
+.aberto main p{font-size:16px;line-height:1.45;margin-bottom:12px}
+.aberto #zap{padding:13px}
+.aberto form{margin-top:76px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
@@ -66,7 +76,7 @@ form :focus-visible{outline-color:var(--gold)}
   <h1 class="antes" id="quem">There’s a gift here for you</h1>
   <div class="depois">
     <h1 id="titulo" tabindex="-1">Merry Christmas!</h1>
-    <p class="bencao">Father, I pray for the one reading this now. Give peace to this home and hope to this heart. Take care of every detail. In Jesus’ name, amen.</p>
+    <p class="bencao">Father of lights, Isaiah’s prophecy came true: unto us a child is born, the Prince of Peace. May the light of Jesus shine in this home today, and where there was darkness, let hope be born. Amen.</p>
     <p id="assina">with love, Jen</p>
   </div>
 </header>
@@ -117,7 +127,7 @@ form :focus-visible{outline-color:var(--gold)}
 </button>
 <main>
   <h2>Can I pray for you?</h2>
-  <p>I’m Jen, a Christian occupational therapist. If this season feels heavy or you’re looking for more hope day to day, send me your prayer request. The Father of lights does not change, and He walks with you.</p>
+  <p>I’m Jen, a Christian occupational therapist. If this season feels heavy, send me your prayer request.</p>
   <a id="zap" href="https://wa.me/message/RPYK7IHF4S4HC1">Talk to Jen on WhatsApp</a>
   <form id="envio">
     <label for="nome">Send this gift with your name</label>
