@@ -9,7 +9,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Jen has a Christmas gift for you">
 <meta property="og:description" content="Tap the gift and see what’s inside.">
-<meta property="og:image" content="https://recado-da-jen.netlify.app/en/previa-jen.jpg">
+<meta property="og:image" content="https://recado-da-jen.netlify.app/en/previa-jen.jpg?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="theme-color" content="#8f1326">
@@ -63,7 +63,7 @@ form :focus-visible{outline-color:var(--gold)}
 </head>
 <body>
 <header>
-  <h1 class="antes" id="quem">Can I ask how you’re doing this Christmas?</h1>
+  <h1 class="antes" id="quem">My gift is a prayer for you</h1>
   <div class="depois">
     <h1 id="titulo" tabindex="-1">Merry Christmas!</h1>
     <p class="bencao">There was no room at the inn, and He came anyway. May Jesus find room in your home today.</p>
@@ -116,8 +116,8 @@ form :focus-visible{outline-color:var(--gold)}
 </svg>
 </button>
 <main>
-  <h2>Need to talk before the year ends?</h2>
-  <p>I’m Jen, a Christian occupational therapist. If this time of year is hard for you, or if you just need someone to talk to, message me. It can be now, before the new year, or in the first days of 2027.</p>
+  <h2>Can I pray for you?</h2>
+  <p>I’m Jen, a Christian occupational therapist. Send me your prayer request. And if this time of year is hard for you, or if you just need someone to talk to, message me too.</p>
   <a id="zap" href="https://wa.me/message/RPYK7IHF4S4HC1">Talk to Jen on WhatsApp</a>
   <form id="envio">
     <label for="nome">Send this gift with your name</label>
@@ -136,7 +136,7 @@ form :focus-visible{outline-color:var(--gold)}
   if (m) try { n = decodeURIComponent(m[1]) } catch {}
   n = limpa(n);
   if (n) {
-    // Nos links da Jen fica a pergunta; a prévia já diz quem mandou.
+    // Nos links da Jen fica a frase dela; a prévia já diz quem mandou.
     if (!/^Jen(nifer)?$/.test(n)) $('quem').textContent = n + ' sent you a gift';
     $('assina').textContent = 'with love, ' + n;
   }

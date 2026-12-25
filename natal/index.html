@@ -9,7 +9,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="A Jen tem um presente de Natal pra você">
 <meta property="og:description" content="Toque no presente e veja o que tem dentro.">
-<meta property="og:image" content="https://recado-da-jen.netlify.app/previa-jen.jpg">
+<meta property="og:image" content="https://recado-da-jen.netlify.app/previa-jen.jpg?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="theme-color" content="#8f1326">
@@ -63,7 +63,7 @@ form :focus-visible{outline-color:var(--gold)}
 </head>
 <body>
 <header>
-  <h1 class="antes" id="quem">Posso perguntar como você está nesse Natal?</h1>
+  <h1 class="antes" id="quem">Meu presente é uma oração por você</h1>
   <div class="depois">
     <h1 id="titulo" tabindex="-1">Feliz Natal!</h1>
     <p class="bencao">Não tinha lugar na hospedaria, e mesmo assim Ele veio. Que Jesus encontre lugar na tua casa hoje.</p>
@@ -116,8 +116,8 @@ form :focus-visible{outline-color:var(--gold)}
 </svg>
 </button>
 <main>
-  <h2>Precisa conversar antes do ano acabar?</h2>
-  <p>Eu sou a Jen, terapeuta ocupacional cristã. Se essa época do ano é difícil pra você, ou se você só precisa conversar com alguém, me chama. Pode ser agora, antes da virada, ou no comecinho de 2027.</p>
+  <h2>Posso orar por você?</h2>
+  <p>Eu sou a Jen, terapeuta ocupacional cristã. Me manda seu pedido de oração. E se essa época do ano é difícil pra você, ou se você só precisa conversar com alguém, me chama também.</p>
   <a id="zap" href="https://wa.me/message/RPYK7IHF4S4HC1">Conversar com a Jen no WhatsApp</a>
   <form id="envio">
     <label for="nome">Mande esse presente com o seu nome</label>
@@ -136,7 +136,7 @@ form :focus-visible{outline-color:var(--gold)}
   if (m) try { n = decodeURIComponent(m[1]) } catch {}
   n = limpa(n);
   if (n) {
-    // Nos links da Jen fica a pergunta; a prévia já diz quem mandou.
+    // Nos links da Jen fica a frase dela; a prévia já diz quem mandou.
     if (!/^Jen(nifer)?$/.test(n)) $('quem').textContent = n + ' te mandou um presente';
     $('assina').textContent = 'com carinho, ' + n;
   }
